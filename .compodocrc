@@ -1,0 +1,9 @@
+{
+  "name": "Ludoteca Central Angular - Semana 6",
+  "tsconfig": "tsconfig.json",
+  "output": "documentation",
+  "disableCoverage": false,
+  "disablePrivate": false,
+  "disableProtected": false,
+  "hideGenerator": false
+}

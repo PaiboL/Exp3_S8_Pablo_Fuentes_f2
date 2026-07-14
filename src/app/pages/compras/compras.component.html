@@ -1,0 +1,21 @@
+<main class="container py-5">
+  <h1 class="titulo-seccion mb-4">Mis compras</h1>
+  <section *ngIf="compras.length; else sinCompras" class="row g-4">
+    <div class="col-12" *ngFor="let compra of compras">
+      <article class="card formulario-card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <h2 class="h5 card-title">Compra #{{ compra.id }}</h2>
+            <span class="badge text-bg-success">{{ compra.estado }}</span>
+          </div>
+          <p class="text-muted mb-2">Fecha: {{ compra.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+          <ul class="mb-3">
+            <li *ngFor="let item of compra.items">{{ item.producto.nombre }} x {{ item.cantidad }}</li>
+          </ul>
+          <p class="precio mb-0">Total: {{ compra.total | currency:'CLP':'symbol-narrow':'1.0-0' }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <ng-template #sinCompras><div class="alert alert-info">Aún no existen compras simuladas para este usuario.</div></ng-template>
+</main>

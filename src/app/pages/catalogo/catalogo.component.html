@@ -1,0 +1,70 @@
+<header class="hero text-white text-center" style="--hero-img: url('assets/img/cartas.jpg');">
+  <div class="container py-5">
+    <p class="etiqueta-hero mb-3">Catálogo Angular + JSON</p>
+    <h1 class="display-5 fw-bold">Catálogo de juegos</h1>
+    <p class="lead mx-auto">Los productos se consumen desde un archivo JSON local mediante ProductosService, HttpClient, Observable y subscribe.</p>
+  </div>
+</header>
+
+<main class="container py-5">
+  <section class="mb-4 text-center">
+    <h2 class="titulo-seccion">Catálogo interactivo</h2>
+    <p class="texto-intro mx-auto">Semana 7: el catálogo ya no depende de un arreglo fijo en TypeScript; ahora carga <strong>assets/data/productos.json</strong>.</p>
+  </section>
+
+  <div class="alert alert-info">
+    <strong>Origen de datos:</strong> productos consumidos desde <code>assets/data/productos.json</code> mediante un servicio Angular con HttpClient.
+  </div>
+
+  <div *ngIf="cargandoProductos" class="alert alert-secondary text-center">
+    Cargando productos desde JSON...
+  </div>
+
+  <div *ngIf="errorProductos" class="alert alert-danger text-center">
+    {{ errorProductos }}
+  </div>
+
+  <section class="card border-0 shadow-sm formulario-card mb-4" *ngIf="!cargandoProductos && !errorProductos">
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-5">
+          <label for="busquedaCatalogo" class="form-label">Buscar juego</label>
+          <input id="busquedaCatalogo" name="busquedaCatalogo" class="form-control" placeholder="Ej: Catan, UNO, Tabú" [(ngModel)]="busqueda">
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="filtroCategoria" class="form-label">Categoría</label>
+          <select id="filtroCategoria" name="filtroCategoria" class="form-select" [(ngModel)]="categoriaSeleccionada">
+            <option *ngFor="let categoria of categorias" [value]="categoria">{{ categoria }}</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          <div class="form-check">
+            <input id="soloDisponibles" name="soloDisponibles" type="checkbox" class="form-check-input" [(ngModel)]="soloDisponibles">
+            <label for="soloDisponibles" class="form-check-label">Solo stock</label>
+          </div>
+        </div>
+        <div class="col-12 col-md-1 d-grid">
+          <button class="btn btn-outline-secondary" type="button" (click)="limpiarFiltros()">Limpiar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="alert" *ngIf="mensaje" [class.alert-success]="tipoMensaje === 'success'" [class.alert-warning]="tipoMensaje === 'warning'" [class.alert-danger]="tipoMensaje === 'danger'">
+    {{ mensaje }}
+  </div>
+
+  <ng-container *ngIf="!cargandoProductos && !errorProductos">
+    <p class="mb-4">Resultados encontrados: <strong>{{ productosFiltrados.length }}</strong></p>
+
+    <section class="row g-4" *ngIf="productosFiltrados.length > 0; else sinProductos">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let producto of productosFiltrados">
+        <app-product-card [producto]="producto" (agregar)="agregar($event)"></app-product-card>
+      </div>
+    </section>
+
+    <ng-template #sinProductos>
+      <div class="alert alert-warning text-center">No se encontraron productos con los filtros seleccionados.</div>
+    </ng-template>
+  </ng-container>
+</main>

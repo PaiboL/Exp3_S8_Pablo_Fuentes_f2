@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg navbar-dark menu-principal sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/">Ludoteca Central</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarPrincipal">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/catalogo" routerLinkActive="active">Catálogo JSON</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/preventas" routerLinkActive="active">Preventas CRUD simulado</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/estrategia" routerLinkActive="active">Estrategia</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/familiares" routerLinkActive="active">Familiares</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/cartas" routerLinkActive="active">Cartas</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/fiesta" routerLinkActive="active">Fiesta</a></li>
+
+        <li class="nav-item" *ngIf="!auth.logueado"><a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a></li>
+        <li class="nav-item" *ngIf="!auth.logueado"><a class="nav-link" routerLink="/registro" routerLinkActive="active">Registro</a></li>
+        <li class="nav-item" *ngIf="auth.logueado"><a class="nav-link" routerLink="/perfil" routerLinkActive="active">Perfil</a></li>
+        <li class="nav-item" *ngIf="auth.esCliente"><a class="nav-link" routerLink="/carrito" routerLinkActive="active">Carrito <span class="badge bg-warning text-dark">{{ carrito.totalItems() }}</span></a></li>
+        <li class="nav-item" *ngIf="auth.esCliente"><a class="nav-link" routerLink="/compras" routerLinkActive="active">Compras</a></li>
+        <li class="nav-item" *ngIf="auth.esAdmin"><a class="nav-link" routerLink="/admin" routerLinkActive="active">Admin</a></li>
+        <li class="nav-item" *ngIf="auth.esAdmin"><a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">Dashboard JSON</a></li>
+        <li class="nav-item" *ngIf="auth.esAdmin"><a class="nav-link" routerLink="/preventas-json-server" routerLinkActive="active">CRUD REST</a></li>
+
+        <li class="nav-item ms-lg-2" *ngIf="auth.logueado">
+          <span class="navbar-text small me-lg-2">{{ auth.sesionActual?.nombreUsuario }} · {{ auth.sesionActual?.rol }}</span>
+        </li>
+        <li class="nav-item" *ngIf="auth.logueado">
+          <button class="btn btn-outline-light btn-sm ms-lg-2 mt-2 mt-lg-0" type="button" (click)="cerrarSesion()">Salir</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-outline-light btn-sm ms-lg-2 mt-2 mt-lg-0" type="button" (click)="cambiarContraste()">Modo contraste</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,52 @@
+<main class="container py-5">
+  <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+    <div>
+      <h1 class="titulo-seccion">Dashboard administrativo JSON</h1>
+      <p class="texto-intro mb-0">Estadísticas consumidas desde <strong>assets/data/ventas-mensuales.json</strong>.</p>
+    </div>
+    <a class="btn btn-outline-primary" routerLink="/admin">Volver al panel admin</a>
+  </div>
+
+  <div *ngIf="cargando" class="alert alert-info">Cargando estadísticas desde JSON local...</div>
+  <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+
+  <ng-container *ngIf="!cargando && !mensajeError">
+    <div class="alert alert-success">
+      <strong>Semana 7:</strong> JSON local → EstadisticasService → Observable → subscribe → componente → tabla HTML.
+    </div>
+
+    <section class="row g-4 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100"><div class="card-body text-center"><small>Ventas registradas</small><h2>{{ totalVentas }}</h2></div></div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100"><div class="card-body text-center"><small>Ingresos estimados</small><h2>{{ totalIngresos | currency:'CLP':'symbol':'1.0-0' }}</h2></div></div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card shadow-sm h-100"><div class="card-body text-center"><small>Clientes nuevos</small><h2>{{ totalClientesNuevos }}</h2></div></div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h4 fw-bold">Ventas mensuales desde JSON</h2>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr><th>Mes</th><th>Ventas</th><th>Ingresos</th><th>Producto más vendido</th><th>Clientes nuevos</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of ventasMensuales">
+                <td>{{ item.mes }}</td>
+                <td>{{ item.ventas }}</td>
+                <td>{{ item.ingresos | currency:'CLP':'symbol':'1.0-0' }}</td>
+                <td>{{ item.productoMasVendido }}</td>
+                <td>{{ item.clientesNuevos }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+</main>

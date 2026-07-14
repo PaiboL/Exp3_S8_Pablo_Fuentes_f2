@@ -1,0 +1,44 @@
+[
+  {
+    "mes": "Enero",
+    "ventas": 120,
+    "ingresos": 2450000,
+    "productoMasVendido": "Catan",
+    "clientesNuevos": 18
+  },
+  {
+    "mes": "Febrero",
+    "ventas": 98,
+    "ingresos": 1890000,
+    "productoMasVendido": "Dixit",
+    "clientesNuevos": 12
+  },
+  {
+    "mes": "Marzo",
+    "ventas": 145,
+    "ingresos": 3120000,
+    "productoMasVendido": "Carcassonne",
+    "clientesNuevos": 25
+  },
+  {
+    "mes": "Abril",
+    "ventas": 132,
+    "ingresos": 2780000,
+    "productoMasVendido": "UNO Flip",
+    "clientesNuevos": 20
+  },
+  {
+    "mes": "Mayo",
+    "ventas": 160,
+    "ingresos": 3410000,
+    "productoMasVendido": "Ticket to Ride",
+    "clientesNuevos": 30
+  },
+  {
+    "mes": "Junio",
+    "ventas": 151,
+    "ingresos": 3265000,
+    "productoMasVendido": "Dobble",
+    "clientesNuevos": 22
+  }
+]

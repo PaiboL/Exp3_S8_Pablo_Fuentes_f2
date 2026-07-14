@@ -1,0 +1,64 @@
+{
+  "preventas": [
+    {
+      "id": 1,
+      "titulo": "Catan: Nueva Edición",
+      "categoria": "Estrategia",
+      "precio": 39990,
+      "fechaLanzamiento": "2026-08-15",
+      "estado": "Preventa",
+      "imagen": "catan.jpg",
+      "descripcion": "Nueva edición del clásico juego de estrategia, comercio y expansión."
+    },
+    {
+      "id": 2,
+      "titulo": "Dixit Disney",
+      "categoria": "Familiares",
+      "precio": 34990,
+      "fechaLanzamiento": "2026-09-01",
+      "estado": "Próximamente",
+      "imagen": "familiares.jpg",
+      "descripcion": "Edición familiar con ilustraciones creativas para estimular la imaginación."
+    },
+    {
+      "id": 3,
+      "titulo": "Ticket to Ride Legacy",
+      "categoria": "Estrategia",
+      "precio": 60000,
+      "fechaLanzamiento": "2026-10-10",
+      "estado": "Reserva disponible",
+      "imagen": "estrategia.jpg",
+      "descripcion": "Experiencia de campaña basada en rutas, planificación y decisiones progresivas."
+    },
+    {
+      "id": 4,
+      "titulo": "Dobble Collector",
+      "categoria": "Cartas",
+      "precio": 19990,
+      "fechaLanzamiento": "2026-07-30",
+      "estado": "Preventa",
+      "imagen": "dobble.jpg",
+      "descripcion": "Edición coleccionista del juego de observación rápida para toda la familia."
+    },
+    {
+      "id": 5,
+      "titulo": "Exploding Kittens: Party Pack",
+      "categoria": "Fiesta",
+      "precio": 24990,
+      "fechaLanzamiento": "2026-08-22",
+      "estado": "Reserva disponible",
+      "imagen": "exploding-kittens.jpg",
+      "descripcion": "Versión ampliada para grupos grandes, con partidas rápidas e interacción constante."
+    },
+    {
+      "titulo": "super juego",
+      "categoria": "Fiesta",
+      "precio": 7000,
+      "fechaLanzamiento": "2026-07-14",
+      "estado": "Preventa",
+      "imagen": "catan.jpg",
+      "descripcion": "super juego",
+      "id": 6
+    }
+  ]
+}

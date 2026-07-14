@@ -1,0 +1,36 @@
+<main class="container py-5">
+  <section class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card formulario-card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="titulo-seccion mb-3">Recuperar contraseña</h1>
+          <p class="text-muted">Simulación FrontEnd con formulario reactivo y validación de contraseña.</p>
+          <div class="alert" *ngIf="mensaje" [class.alert-success]="tipoMensaje === 'success'" [class.alert-danger]="tipoMensaje === 'danger'">
+            {{ mensaje }}
+            <ul *ngIf="errores.length" class="mb-0 mt-2"><li *ngFor="let error of errores">{{ error }}</li></ul>
+          </div>
+          <form [formGroup]="recuperarForm" (ngSubmit)="recuperar()" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="correoRecuperar">Correo *</label>
+              <input id="correoRecuperar" type="email" class="form-control" formControlName="correo" [class.is-invalid]="campoInvalido('correo')">
+              <div class="invalid-feedback">Ingresa un correo válido.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="nuevaClave">Nueva contraseña *</label>
+              <input id="nuevaClave" type="password" class="form-control" formControlName="nuevaClave" [class.is-invalid]="campoInvalido('nuevaClave')">
+              <div class="form-text">Entre 6 y 18 caracteres, con mayúscula y número.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="repetirClaveRecuperar">Repetir contraseña *</label>
+              <input id="repetirClaveRecuperar" type="password" class="form-control" formControlName="repetirClave" [class.is-invalid]="campoInvalido('repetirClave') || (recuperarForm.hasError('clavesNoCoinciden') && (controles['repetirClave'].touched || enviado))">
+              <div class="invalid-feedback">Las contraseñas deben coincidir.</div>
+            </div>
+            <button class="btn btn-primary" type="submit">Actualizar contraseña</button>
+            <button class="btn btn-outline-secondary" type="button" (click)="limpiar()">Limpiar</button>
+            <a class="btn btn-link" routerLink="/login">Volver al login</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

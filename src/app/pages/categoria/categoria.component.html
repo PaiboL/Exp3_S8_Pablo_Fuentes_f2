@@ -1,0 +1,16 @@
+<header class="hero text-white text-center" [style.--hero-img]="imagenHero">
+  <div class="container py-5">
+    <p class="etiqueta-hero mb-3">Categoría</p>
+    <h1 class="display-5 fw-bold">Juegos {{ categoria }}</h1>
+    <p class="lead mx-auto">Vista migrada desde las páginas de categorías de Semana 1 y 2.</p>
+  </div>
+</header>
+
+<main class="container py-5">
+  <div class="alert alert-success" *ngIf="mensaje">{{ mensaje }}</div>
+  <section class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let producto of productos">
+      <app-product-card [producto]="producto" (agregar)="agregar($event)"></app-product-card>
+    </div>
+  </section>
+</main>

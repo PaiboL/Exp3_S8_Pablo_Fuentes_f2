@@ -1,0 +1,99 @@
+<main class="container py-5">
+  <h1 class="titulo-seccion mb-4">Panel administrador</h1>
+  <p class="text-muted">Mantenedores simulados de productos, usuarios y compras. Acceso solo para rol administrador.</p>
+
+  <div class="alert" *ngIf="mensaje" [class.alert-info]="tipoMensaje === 'info'" [class.alert-success]="tipoMensaje === 'success'" [class.alert-danger]="tipoMensaje === 'danger'">{{ mensaje }}</div>
+
+  <section class="row g-4 mb-5">
+    <div class="col-12 col-md-4"><div class="card admin-resumen shadow-sm"><div class="card-body"><h2 class="h6 text-muted">Productos</h2><p class="display-6 fw-bold mb-0">{{ productos.length }}</p></div></div></div>
+    <div class="col-12 col-md-4"><div class="card admin-resumen shadow-sm"><div class="card-body"><h2 class="h6 text-muted">Stock total</h2><p class="display-6 fw-bold mb-0">{{ totalStock }}</p></div></div></div>
+    <div class="col-12 col-md-4"><div class="card admin-resumen shadow-sm"><div class="card-body"><h2 class="h6 text-muted">Ventas simuladas</h2><p class="display-6 fw-bold mb-0">{{ totalVentas | currency:'CLP':'symbol-narrow':'1.0-0' }}</p></div></div></div>
+  </section>
+
+  <section class="card formulario-card border-0 shadow-sm mb-5">
+    <div class="card-body">
+      <h2 class="h4 titulo-seccion">Registro y modificación de productos</h2>
+      <form class="row g-3" [formGroup]="productoForm" (ngSubmit)="guardarProducto()" novalidate>
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="nombreProducto">Nombre *</label>
+          <input id="nombreProducto" class="form-control" formControlName="nombre" [class.is-invalid]="campoProductoInvalido('nombre')">
+          <div class="invalid-feedback">El nombre del producto es obligatorio.</div>
+        </div>
+        <div class="col-12 col-md-3">
+          <label class="form-label" for="categoriaProducto">Categoría *</label>
+          <select id="categoriaProducto" class="form-select" formControlName="categoria" [class.is-invalid]="campoProductoInvalido('categoria')"><option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option></select>
+          <div class="invalid-feedback">Selecciona una categoría.</div>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label" for="precioProducto">Precio *</label>
+          <input id="precioProducto" type="number" class="form-control" formControlName="precio" [class.is-invalid]="campoProductoInvalido('precio')">
+          <div class="invalid-feedback">El precio debe ser mayor a 0.</div>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label" for="stockProducto">Stock *</label>
+          <input id="stockProducto" type="number" class="form-control" formControlName="stock" [class.is-invalid]="campoProductoInvalido('stock')">
+          <div class="invalid-feedback">El stock debe ser 0 o superior.</div>
+        </div>
+        <div class="col-12 col-md-1"><label class="form-label" for="descuentoProducto">Oferta</label><div class="form-check mt-2"><input id="descuentoProducto" class="form-check-input" type="checkbox" formControlName="descuento"></div></div>
+        <div class="col-12"><label class="form-label" for="imagenProducto">Imagen *</label><input id="imagenProducto" class="form-control" formControlName="imagen" [class.is-invalid]="campoProductoInvalido('imagen')"><div class="invalid-feedback">Ingresa una ruta de imagen.</div></div>
+        <div class="col-12"><label class="form-label" for="descripcionProducto">Descripción *</label><textarea id="descripcionProducto" class="form-control" rows="2" formControlName="descripcion" [class.is-invalid]="campoProductoInvalido('descripcion')"></textarea><div class="invalid-feedback">La descripción debe tener al menos 10 caracteres.</div></div>
+        <div class="col-12 col-md-4"><label class="form-label" for="edadProducto">Edad *</label><input id="edadProducto" class="form-control" formControlName="edad" [class.is-invalid]="campoProductoInvalido('edad')"></div>
+        <div class="col-12 col-md-4"><label class="form-label" for="jugadoresProducto">Jugadores *</label><input id="jugadoresProducto" class="form-control" formControlName="jugadores" [class.is-invalid]="campoProductoInvalido('jugadores')"></div>
+        <div class="col-12 col-md-4"><label class="form-label" for="duracionProducto">Duración *</label><input id="duracionProducto" class="form-control" formControlName="duracion" [class.is-invalid]="campoProductoInvalido('duracion')"></div>
+        <div class="col-12 d-flex gap-2 flex-wrap"><button class="btn btn-primary" type="submit">Guardar producto</button><button class="btn btn-outline-secondary" type="button" (click)="limpiarProducto()">Limpiar formulario</button><button class="btn btn-outline-secondary" type="button" (click)="restaurarProductos()">Restaurar productos base</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="card formulario-card border-0 shadow-sm mb-5">
+    <div class="card-body">
+      <h2 class="h4 titulo-seccion">Productos</h2>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let producto of productos">
+              <td>{{ producto.nombre }}</td>
+              <td>{{ producto.categoria }}</td>
+              <td>{{ producto.precio | currency:'CLP':'symbol-narrow':'1.0-0' }}</td>
+              <td>{{ producto.stock }}</td>
+              <td><button class="btn btn-outline-primary btn-sm me-2" type="button" (click)="editar(producto)">Editar</button><button class="btn btn-outline-danger btn-sm" type="button" (click)="eliminarProducto(producto.id)">Eliminar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card formulario-card border-0 shadow-sm mb-5">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h2 class="h4 titulo-seccion mb-0">Usuarios registrados</h2>
+        <button class="btn btn-outline-secondary btn-sm" type="button" (click)="restaurarUsuarios()">Restaurar usuarios base</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let usuario of usuarios">
+              <td>{{ usuario.nombreCompleto }}</td>
+              <td>{{ usuario.correo }}</td>
+              <td><select class="form-select form-select-sm" [ngModel]="usuario.rol" (ngModelChange)="cambiarRol(usuario, $event)"><option value="cliente">cliente</option><option value="admin">admin</option></select></td>
+              <td><button class="btn btn-outline-danger btn-sm" type="button" (click)="eliminarUsuario(usuario)">Eliminar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card formulario-card border-0 shadow-sm">
+    <div class="card-body">
+      <h2 class="h4 titulo-seccion">Monitoreo de compras</h2>
+      <div class="alert alert-info" *ngIf="!compras.length">Aún no existen compras simuladas.</div>
+      <ul class="list-group" *ngIf="compras.length">
+        <li class="list-group-item" *ngFor="let compra of compras">Compra #{{ compra.id }} · {{ compra.correoUsuario }} · {{ compra.total | currency:'CLP':'symbol-narrow':'1.0-0' }}</li>
+      </ul>
+    </div>
+  </section>
+</main>

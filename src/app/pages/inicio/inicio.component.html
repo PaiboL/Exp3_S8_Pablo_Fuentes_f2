@@ -1,0 +1,69 @@
+<header class="hero hero-inicio text-white text-center" style="--hero-img: url('assets/img/estrategia.jpg');">
+  <div class="container py-5">
+    <p class="etiqueta-hero mb-3">Ludoteca Central</p>
+    <h1 class="display-5 fw-bold">Ludoteca Central · Semana 8</h1>
+    <p class="lead mx-auto">
+      Proyecto Angular continuado desde la actividad sumativa anterior, ahora con consumo de API REST,
+      operaciones CRUD, json-server y Docker.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+      <a class="btn btn-warning btn-lg" routerLink="/catalogo">Ver catálogo JSON</a>
+      <a class="btn btn-outline-light btn-lg" routerLink="/preventas">Preventas CRUD</a>
+      <a class="btn btn-outline-light btn-lg" routerLink="/login" *ngIf="!auth.logueado">Ingresar como admin</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container py-5 text-center">
+    <h2 class="titulo-seccion">Semana 8: Consumiendo API Rest</h2>
+    <p class="texto-intro mx-auto">
+      Esta versión mantiene la temática de juegos de mesa y agrega dos caminos de trabajo: un CRUD simulado
+      con GitHub Pages + localStorage y un CRUD REST real usando json-server + db.json.
+    </p>
+    <div class="alert alert-info mt-4" role="alert">
+      <strong>Usuarios demo:</strong> admin@ludoteca.cl / Admin123* · cliente@ludoteca.cl / Cliente123*
+    </div>
+  </section>
+
+  <section class="container pb-5">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-3" *ngFor="let categoria of categorias">
+        <article class="card categoria-card h-100 shadow-sm">
+          <img [src]="categoria.imagen" [alt]="categoria.nombre" class="card-img-top">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5">{{ categoria.nombre }}</h3>
+            <p class="card-text text-muted">{{ categoria.texto }}</p>
+            <a class="btn btn-outline-primary mt-auto" [routerLink]="categoria.ruta">Explorar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pb-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-lg-6">
+        <h2 class="titulo-seccion">Qué se agregó en Semana 8</h2>
+        <ul class="list-group shadow-sm">
+          <li class="list-group-item">Ruta /preventas con GET externo y CRUD simulado en localStorage.</li>
+          <li class="list-group-item">Ruta /preventas-json-server protegida para admin con API REST local.</li>
+          <li class="list-group-item">Servicio Angular con GET, POST, PUT y DELETE reales.</li>
+          <li class="list-group-item">Archivo db.json usado como fuente de datos de json-server.</li>
+          <li class="list-group-item">Dockerfile, Dockerfile.api, nginx.conf y docker-compose.yml.</li>
+        </ul>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="card formulario-card shadow-sm">
+          <div class="card-body">
+            <h3 class="h5 card-title">Flujo técnico principal</h3>
+            <p class="mb-2"><strong>Backend simulado:</strong> db.json + json-server.</p>
+            <p class="mb-2"><strong>Servicio:</strong> PreventasJsonServerService con HttpClient.</p>
+            <p class="mb-2"><strong>Vista:</strong> componente con formulario y tarjetas dinámicas.</p>
+            <p class="mb-0"><strong>Docker:</strong> Angular + NGINX y API local con Docker Compose.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

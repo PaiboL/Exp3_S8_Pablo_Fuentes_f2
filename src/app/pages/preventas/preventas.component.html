@@ -1,0 +1,129 @@
+<main class="container py-5">
+  <section class="text-center mb-5">
+    <h1 class="titulo-seccion">Preventas y lanzamientos</h1>
+    <p class="texto-intro mx-auto">
+      Camino 1 Semana 8: GET real desde GitHub Pages y CRUD simulado con localStorage.
+    </p>
+  </section>
+
+  <div class="alert alert-primary">
+    <strong>Origen de datos:</strong>
+    el listado inicial se obtiene con <strong>GET</strong> desde una fuente JSON externa mediante
+    <code>PreventasService</code>. Las acciones de crear, editar y eliminar se simulan en el FrontEnd
+    y se guardan en <code>localStorage</code>, porque GitHub Pages no permite modificar archivos remotos.
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-12 col-lg-5">
+      <section class="card formulario-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h4 titulo-seccion mb-3">
+            {{ editando ? 'Editar preventa' : 'Crear preventa' }}
+          </h2>
+
+          <form class="row g-3" (ngSubmit)="guardarPreventa()">
+            <div class="col-12">
+              <label class="form-label" for="tituloPreventa">Título *</label>
+              <input id="tituloPreventa" name="titulo" class="form-control" [(ngModel)]="formulario.titulo">
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="categoriaPreventa">Categoría *</label>
+              <select id="categoriaPreventa" name="categoria" class="form-select" [(ngModel)]="formulario.categoria">
+                <option value="Estrategia">Estrategia</option>
+                <option value="Familiares">Familiares</option>
+                <option value="Cartas">Cartas</option>
+                <option value="Fiesta">Fiesta</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="precioPreventa">Precio *</label>
+              <input id="precioPreventa" name="precio" type="number" min="1" class="form-control" [(ngModel)]="formulario.precio">
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="fechaPreventa">Fecha lanzamiento *</label>
+              <input id="fechaPreventa" name="fechaLanzamiento" type="date" class="form-control" [(ngModel)]="formulario.fechaLanzamiento">
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="estadoPreventa">Estado *</label>
+              <select id="estadoPreventa" name="estado" class="form-select" [(ngModel)]="formulario.estado">
+                <option value="Preventa">Preventa</option>
+                <option value="Próximamente">Próximamente</option>
+                <option value="Reserva disponible">Reserva disponible</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="imagenPreventa">Imagen *</label>
+              <input id="imagenPreventa" name="imagen" class="form-control" [(ngModel)]="formulario.imagen" placeholder="catan.jpg">
+              <div class="form-text">Puede ser un archivo de assets/img o una URL completa.</div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="descripcionPreventa">Descripción *</label>
+              <textarea id="descripcionPreventa" name="descripcion" rows="3" class="form-control" [(ngModel)]="formulario.descripcion"></textarea>
+            </div>
+
+            <div class="col-12 d-flex gap-2 flex-wrap">
+              <button class="btn btn-primary" type="submit">
+                {{ editando ? 'Actualizar preventa' : 'Guardar preventa' }}
+              </button>
+              <button class="btn btn-outline-secondary" type="button" (click)="cancelarEdicion()" *ngIf="editando">
+                Cancelar edición
+              </button>
+              <button class="btn btn-outline-danger" type="button" (click)="restaurarDatosOriginales()">
+                Restaurar JSON original
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <section class="card formulario-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h4 titulo-seccion mb-3">Evidencia técnica</h2>
+          <ul class="mb-0">
+            <li><strong>GET real:</strong> lectura inicial desde GitHub Pages.</li>
+            <li><strong>POST simulado:</strong> creación local en arreglo + localStorage.</li>
+            <li><strong>PUT simulado:</strong> edición local en arreglo + localStorage.</li>
+            <li><strong>DELETE simulado:</strong> eliminación local en arreglo + localStorage.</li>
+            <li><strong>Ruta:</strong> <code>/preventas</code></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+  <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+  <div *ngIf="cargando" class="alert alert-info">Cargando preventas desde JSON/API...</div>
+
+  <section class="row g-4" *ngIf="!cargando && !mensajeError">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let juego of preventas">
+      <div class="card h-100 producto-card shadow-sm">
+        <img [src]="obtenerRutaImagen(juego.imagen)" class="card-img-top producto-img" [alt]="juego.titulo">
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-warning text-dark align-self-start mb-2">{{ juego.estado }}</span>
+          <h2 class="h5 fw-bold">{{ juego.titulo }}</h2>
+          <p class="text-muted small mb-2">{{ juego.categoria }}</p>
+          <p class="flex-grow-1">{{ juego.descripcion }}</p>
+          <p class="mb-1"><strong>Fecha estimada:</strong> {{ juego.fechaLanzamiento }}</p>
+          <p class="precio-producto mb-3">{{ juego.precio | currency:'CLP':'symbol':'1.0-0' }}</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-primary w-50" type="button" (click)="editarPreventa(juego)">Editar</button>
+            <button class="btn btn-outline-danger w-50" type="button" (click)="eliminarPreventa(juego.id)">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div *ngIf="!cargando && preventas.length === 0" class="alert alert-warning mt-4 text-center">
+    No existen preventas disponibles para mostrar.
+  </div>
+</main>

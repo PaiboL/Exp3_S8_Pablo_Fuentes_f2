@@ -1,0 +1,8 @@
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+
+code {
+  white-space: normal;
+}

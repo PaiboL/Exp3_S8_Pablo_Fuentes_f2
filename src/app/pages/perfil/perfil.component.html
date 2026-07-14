@@ -1,0 +1,40 @@
+<main class="container py-5">
+  <section *ngIf="usuario; else sinUsuario" class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card formulario-card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="titulo-seccion mb-3">Modificación de perfil</h1>
+          <p class="text-muted">Pantalla privada con formulario reactivo para actualizar datos básicos del usuario activo.</p>
+          <div class="alert" *ngIf="mensaje" [class.alert-success]="tipoMensaje === 'success'" [class.alert-danger]="tipoMensaje === 'danger'">{{ mensaje }}</div>
+          <form [formGroup]="perfilForm" (ngSubmit)="guardar()" novalidate>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="nombrePerfil">Nombre completo *</label>
+                <input id="nombrePerfil" class="form-control" formControlName="nombreCompleto" [class.is-invalid]="campoInvalido('nombreCompleto')">
+                <div class="invalid-feedback">Ingresa un nombre válido.</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="usuarioPerfil">Usuario *</label>
+                <input id="usuarioPerfil" class="form-control" formControlName="nombreUsuario" [class.is-invalid]="campoInvalido('nombreUsuario')">
+                <div class="invalid-feedback">El usuario debe tener al menos 4 caracteres.</div>
+              </div>
+              <div class="col-12 col-md-6"><label class="form-label">Correo</label><input class="form-control" formControlName="correo"></div>
+              <div class="col-12 col-md-6"><label class="form-label">Rol</label><input class="form-control" formControlName="rol"></div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="fechaPerfil">Fecha de nacimiento *</label>
+                <input id="fechaPerfil" type="date" class="form-control" formControlName="fechaNacimiento" [class.is-invalid]="campoInvalido('fechaNacimiento')">
+                <div class="invalid-feedback">Debes tener 13 años o más.</div>
+              </div>
+              <div class="col-12"><label class="form-label" for="direccionPerfil">Dirección de despacho opcional</label><input id="direccionPerfil" class="form-control" formControlName="direccion"></div>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+              <button class="btn btn-primary" type="submit">Guardar cambios</button>
+              <button class="btn btn-outline-secondary" type="button" (click)="limpiar()">Limpiar cambios</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <ng-template #sinUsuario><div class="alert alert-warning">No se encontró la sesión del usuario.</div></ng-template>
+</main>

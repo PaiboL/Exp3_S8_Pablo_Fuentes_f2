@@ -1,0 +1,36 @@
+<main class="container py-5">
+  <section class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card formulario-card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="titulo-seccion mb-3">Inicio de sesión</h1>
+          <p class="text-muted">Formulario reactivo para probar roles simulados de cliente y administrador.</p>
+
+          <div class="alert" *ngIf="mensaje" [class.alert-success]="tipoMensaje === 'success'" [class.alert-danger]="tipoMensaje === 'danger'">{{ mensaje }}</div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="ingresar()" novalidate>
+            <div class="mb-3">
+              <label for="correoLogin" class="form-label">Correo *</label>
+              <input id="correoLogin" type="email" class="form-control" formControlName="correo" [class.is-invalid]="campoInvalido('correo')">
+              <div class="invalid-feedback">Ingresa un correo válido.</div>
+            </div>
+            <div class="mb-3">
+              <label for="claveLogin" class="form-label">Contraseña *</label>
+              <input id="claveLogin" type="password" class="form-control" formControlName="clave" [class.is-invalid]="campoInvalido('clave')">
+              <div class="invalid-feedback">La contraseña es obligatoria.</div>
+            </div>
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary" type="submit">Ingresar</button>
+              <button class="btn btn-outline-secondary" type="button" (click)="usarCliente()">Usar cliente demo</button>
+              <button class="btn btn-outline-dark" type="button" (click)="usarAdmin()">Usar admin demo</button>
+              <button class="btn btn-link" type="button" (click)="limpiar()">Limpiar formulario</button>
+            </div>
+          </form>
+
+          <hr>
+          <p class="mb-0 text-center">¿No tienes cuenta? <a routerLink="/registro">Regístrate</a> · <a routerLink="/recuperar">Recuperar contraseña</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

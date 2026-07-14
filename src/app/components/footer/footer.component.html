@@ -1,0 +1,27 @@
+<footer class="footer-sitio py-4 mt-5">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-md-4 text-center text-md-start">
+        <p class="mb-1 fw-bold">Ludoteca Central · Proyecto Angular Semana 8</p>
+        <p class="mb-0 small">API REST, CRUD, Docker y evidencia para actividad sumativa.</p>
+      </div>
+
+      <div class="col-12 col-md-4 text-center">
+        <p class="mb-1 fw-bold">Indicador económico desde API real</p>
+        <p *ngIf="valorDolar; else dolarNoDisponible" class="mb-0 small">
+          Dólar observado:
+          <strong>{{ valorDolar | currency:'CLP':'symbol':'1.0-0' }}</strong>
+          <span *ngIf="fechaDolar"> · Actualizado: {{ fechaDolar }}</span>
+        </p>
+        <ng-template #dolarNoDisponible>
+          <p class="mb-0 small">{{ mensajeDolar || 'Cargando dólar observado...' }}</p>
+        </ng-template>
+      </div>
+
+      <div class="col-12 col-md-4 text-center text-md-end">
+        <p class="mb-1 fw-bold">Flujo Semana 8</p>
+        <p class="mb-0 small">db.json → json-server → Servicio Angular → CRUD → Docker</p>
+      </div>
+    </div>
+  </div>
+</footer>

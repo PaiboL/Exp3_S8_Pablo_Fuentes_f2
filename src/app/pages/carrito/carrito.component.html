@@ -1,0 +1,30 @@
+<main class="container py-5">
+  <h1 class="titulo-seccion mb-4">Carrito de compras</h1>
+  <div class="alert" *ngIf="mensaje" [class.alert-success]="tipoMensaje === 'success'" [class.alert-danger]="tipoMensaje === 'danger'">{{ mensaje }}</div>
+
+  <section *ngIf="items.length; else carritoVacio" class="card formulario-card border-0 shadow-sm">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of items">
+              <td><strong>{{ item.producto.nombre }}</strong><br><span class="text-muted">{{ item.producto.categoria }}</span></td>
+              <td><input type="number" class="form-control cantidad" min="1" [max]="item.producto.stock" [ngModel]="item.cantidad" (ngModelChange)="cambiarCantidad(item.producto.id, $event)"></td>
+              <td>{{ item.producto.precio * item.cantidad | currency:'CLP':'symbol-narrow':'1.0-0' }}</td>
+              <td><button class="btn btn-outline-danger btn-sm" type="button" (click)="quitar(item.producto.id)">Quitar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <p class="precio mb-0">Total: {{ total | currency:'CLP':'symbol-narrow':'1.0-0' }}</p>
+        <button class="btn btn-warning btn-lg" type="button" (click)="confirmar()">Simular pago exitoso</button>
+      </div>
+    </div>
+  </section>
+
+  <ng-template #carritoVacio>
+    <div class="alert alert-info">Tu carrito está vacío. <a routerLink="/catalogo">Ir al catálogo</a></div>
+  </ng-template>
+</main>

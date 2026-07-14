@@ -1,0 +1,77 @@
+<main class="container py-5">
+  <section class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card formulario-card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="titulo-seccion mb-3">Registro de usuario</h1>
+          <p class="text-muted">Formulario migrado a Angular usando Reactive Forms, FormGroup, validaciones y eventos.</p>
+
+          <div class="alert" *ngIf="mensaje" [class.alert-success]="tipoMensaje === 'success'" [class.alert-danger]="tipoMensaje === 'danger'">
+            {{ mensaje }}
+            <ul class="mb-0 mt-2" *ngIf="errores.length">
+              <li *ngFor="let error of errores">{{ error }}</li>
+            </ul>
+          </div>
+
+          <form [formGroup]="registroForm" (ngSubmit)="registrar()" novalidate>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="nombreCompleto" class="form-label">Nombre completo *</label>
+                <input id="nombreCompleto" class="form-control" formControlName="nombreCompleto" [class.is-invalid]="campoInvalido('nombreCompleto')" [class.is-valid]="controles['nombreCompleto'].valid && (controles['nombreCompleto'].touched || enviado)">
+                <div class="invalid-feedback">Ingresa tu nombre completo, con al menos 4 caracteres.</div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nombreUsuario" class="form-label">Nombre de usuario *</label>
+                <input id="nombreUsuario" class="form-control" formControlName="nombreUsuario" [class.is-invalid]="campoInvalido('nombreUsuario')" [class.is-valid]="controles['nombreUsuario'].valid && (controles['nombreUsuario'].touched || enviado)">
+                <div class="invalid-feedback">El nombre de usuario debe tener al menos 4 caracteres.</div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="correo" class="form-label">Correo *</label>
+                <input id="correo" type="email" class="form-control" formControlName="correo" [class.is-invalid]="campoInvalido('correo')" [class.is-valid]="controles['correo'].valid && (controles['correo'].touched || enviado)">
+                <div class="invalid-feedback">Ingresa un correo con formato válido.</div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="fechaNacimiento" class="form-label">Fecha de nacimiento *</label>
+                <input id="fechaNacimiento" type="date" class="form-control" formControlName="fechaNacimiento" [class.is-invalid]="campoInvalido('fechaNacimiento')" [class.is-valid]="controles['fechaNacimiento'].valid && (controles['fechaNacimiento'].touched || enviado)">
+                <div class="invalid-feedback">Debes tener 13 años o más para registrarte.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="direccion" class="form-label">Dirección de despacho opcional</label>
+                <input id="direccion" class="form-control" formControlName="direccion" placeholder="Ej: Av. Siempre Viva 123">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="clave" class="form-label">Contraseña *</label>
+                <input id="clave" type="password" class="form-control" formControlName="clave" [class.is-invalid]="campoInvalido('clave')" [class.is-valid]="controles['clave'].valid && (controles['clave'].touched || enviado)">
+                <div class="form-text">Debe tener entre 6 y 18 caracteres, al menos una mayúscula y al menos un número.</div>
+                <ul class="small mt-2 mb-0 ps-3">
+                  <li [ngClass]="claseRequisito(requisitosClave.largoMinimo)">Mínimo 6 caracteres</li>
+                  <li [ngClass]="claseRequisito(requisitosClave.largoMaximo)">Máximo 18 caracteres</li>
+                  <li [ngClass]="claseRequisito(requisitosClave.mayuscula)">Al menos una mayúscula</li>
+                  <li [ngClass]="claseRequisito(requisitosClave.numero)">Al menos un número</li>
+                  <li [ngClass]="claseRequisito(requisitosClave.especial)">Carácter especial recomendado, opcional</li>
+                </ul>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="repetirClave" class="form-label">Repetir contraseña *</label>
+                <input id="repetirClave" type="password" class="form-control" formControlName="repetirClave" [class.is-invalid]="campoInvalido('repetirClave') || errorClavesNoCoinciden()" [class.is-valid]="controles['repetirClave'].valid && !registroForm.hasError('clavesNoCoinciden') && (controles['repetirClave'].touched || enviado)">
+                <div class="invalid-feedback">Las contraseñas deben coincidir.</div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex mt-4">
+              <button class="btn btn-primary" type="submit">Crear cuenta</button>
+              <button class="btn btn-outline-secondary" type="button" (click)="limpiar()">Limpiar</button>
+              <a class="btn btn-link" routerLink="/login">Ya tengo cuenta</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

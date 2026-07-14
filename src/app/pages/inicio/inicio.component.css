@@ -1,0 +1,2 @@
+.hero h1 { animation: rebote 1s ease; }
+.hero .lead { max-width: 780px; animation: subir .9s ease; }

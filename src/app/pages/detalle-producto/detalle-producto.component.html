@@ -1,0 +1,46 @@
+<main class="container py-5">
+  <a class="btn btn-outline-secondary mb-4" routerLink="/catalogo">Volver al catálogo</a>
+
+  <section *ngIf="producto; else noEncontrado">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-6">
+        <img [src]="producto.imagen" [alt]="producto.nombre" class="img-fluid rounded-4 shadow detalle-img w-100">
+      </div>
+      <div class="col-12 col-lg-6">
+        <span class="badge text-bg-light mb-2">{{ producto.categoria }}</span>
+        <span class="badge badge-descuento ms-2" *ngIf="producto.descuento">Oferta</span>
+        <h1 class="titulo-seccion mt-3">{{ producto.nombre }}</h1>
+        <p class="lead text-muted">{{ producto.descripcion }}</p>
+        <ul class="list-group mb-4">
+          <li class="list-group-item"><strong>Edad recomendada:</strong> {{ producto.edad }}</li>
+          <li class="list-group-item"><strong>Jugadores:</strong> {{ producto.jugadores }}</li>
+          <li class="list-group-item"><strong>Duración:</strong> {{ producto.duracion }}</li>
+          <li class="list-group-item"><strong>Stock:</strong> {{ producto.stock }}</li>
+        </ul>
+        <p class="precio display-6">{{ producto.precio | currency:'CLP':'symbol-narrow':'1.0-0' }}</p>
+        <button class="btn btn-warning btn-lg" type="button" [disabled]="producto.stock <= 0" (click)="agregar()">Agregar al carrito</button>
+        <div class="alert alert-success mt-3" *ngIf="mensaje">{{ mensaje }}</div>
+      </div>
+    </div>
+
+    <section class="mt-5" *ngIf="relacionados.length">
+      <h2 class="titulo-seccion mb-4">También podría interesarte</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-4" *ngFor="let item of relacionados">
+          <article class="card producto-card h-100 shadow-sm">
+            <img [src]="item.imagen" [alt]="item.nombre" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">{{ item.nombre }}</h3>
+              <p class="text-muted">{{ item.descripcion }}</p>
+              <a class="btn btn-outline-primary" [routerLink]="['/producto', item.id]">Ver detalle</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <ng-template #noEncontrado>
+    <div class="alert alert-warning text-center">El producto solicitado no existe.</div>
+  </ng-template>
+</main>
